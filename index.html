@@ -36,7 +36,8 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 #hint{position:fixed;left:0;right:0;bottom:22vh;text-align:center;z-index:5;font-size:.7rem;color:var(--star);text-shadow:2px 2px 0 #000;display:none;pointer-events:none;animation:blink 1s steps(2) infinite}
 #dlg{position:fixed;z-index:20;left:50%;bottom:18vh;transform:translateX(-50%);width:min(92vw,34rem);padding:1rem 1.2rem;display:none}
 #dlg .hd{font-family:'Press Start 2P',monospace;font-size:.62rem;line-height:1.6;color:var(--star);margin-bottom:.5rem}
-#dlg .tx{font-size:1.6rem;line-height:1.15;min-height:3.6em}
+#dlg .tx{font-size:1.6rem;line-height:1.15;min-height:3.6em;max-height:40vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;user-select:text;padding-right:.4rem}
+#dlg .tx::-webkit-scrollbar{width:6px}#dlg .tx::-webkit-scrollbar-thumb{background:var(--pink)}
 #dlg img{display:block;max-height:18vh;max-width:100%;margin:.5rem 0;border:3px solid var(--white)}
 #dlg .btn{display:block;margin:.6rem 0 0 auto;font-size:.65rem;padding:.6rem .9rem}
 
