@@ -34,10 +34,10 @@ button:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 #title small{font-size:1.25rem;color:#9a94cf}
 
 #hint{position:fixed;left:0;right:0;bottom:22vh;text-align:center;z-index:5;font-size:.7rem;color:var(--star);text-shadow:2px 2px 0 #000;display:none;pointer-events:none;animation:blink 1s steps(2) infinite}
-#dlg{position:fixed;z-index:20;left:50%;bottom:18vh;transform:translateX(-50%);width:min(92vw,34rem);padding:1rem 1.2rem;display:none}
+#dlg{position:fixed;z-index:20;left:50%;bottom:4vh;transform:translateX(-50%);width:min(92vw,34rem);max-height:92vh;overflow-y:auto;padding:1rem 1.2rem;display:none}
 #dlg .hd{font-family:'Press Start 2P',monospace;font-size:.62rem;line-height:1.6;color:var(--star);margin-bottom:.5rem}
-#dlg .tx{font-size:1.6rem;line-height:1.15;min-height:3.6em;max-height:40vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;user-select:text;padding-right:.4rem}
-#dlg .tx::-webkit-scrollbar{width:6px}#dlg .tx::-webkit-scrollbar-thumb{background:var(--pink)}
+#dlg .tx{font-size:1.6rem;line-height:1.15;min-height:3.6em;user-select:text}
+#dlg .tx .g{visibility:hidden}
 #dlg img{display:block;max-height:18vh;max-width:100%;margin:.5rem 0;border:3px solid var(--white)}
 #dlg .btn{display:block;margin:.6rem 0 0 auto;font-size:.65rem;padding:.6rem .9rem}
 
@@ -172,7 +172,7 @@ function catchStar(){if(st!=="play")return;const p=starPos();fly={sx:p.x,sy:p.y,
 cv.addEventListener("pointerdown",e=>{if(st!=="play")return;const p=starPos();if(Math.hypot(e.clientX-p.x,e.clientY-p.y)<Math.max(48,P*10))catchStar()});
 addEventListener("keydown",e=>{if(e.code==="Space"||e.code==="Enter"){if(st==="play"){e.preventDefault();catchStar()}}});
 function spawn(){starT=0;st="play";$("hint").style.display="block"}
-function typeText(el,s){clearInterval(tm);let n=0;el.textContent="";tm=setInterval(()=>{el.textContent=s.slice(0,++n);if(n%3===0)beep(700,.03,0,"square");if(n>=s.length)clearInterval(tm)},28)}
+function typeText(el,s){clearInterval(tm);let n=0;el.textContent="";const a=document.createElement("span"),g=document.createElement("span");g.className="g";g.textContent=s;el.append(a,g);tm=setInterval(()=>{n++;a.textContent=s.slice(0,n);g.textContent=s.slice(n);if(n%3===0)beep(700,.03,0,"square");if(n>=s.length)clearInterval(tm)},28)}
 function openDlg(){st="dialog";const r=R[lvl];$("dh").textContent="★ #"+(lvl+1)+": "+r.t.toUpperCase();$("dimg").innerHTML="";
   if(r.photo){const im=new Image();im.src=r.photo;im.alt=r.t;$("dimg").append(im)}
   $("next").textContent=lvl===N-1?"FINISH ▶":"NEXT ▶";$("dlg").style.display="block";typeText($("dt"),r.x)}
