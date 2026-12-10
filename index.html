@@ -93,7 +93,7 @@ const CONFIG={
     {t:"The way u call me funny",x:"idk why, but i really like it when u call me funny or asbun. sometimes i genuinely feel like im just being myself, not even trying to be funny, n somehow u still find me amusing. its such a simple compliment, but i actually enjoy hearing it from u. maybe u dont realize it, but i think its one of those little things that always makes me happy.",photo:""},
     {t:"Ur typing",x:"i really, really like ur typing. i dont even have a proper explanation for this one, and i dont think i need one either. i just like the way u type, the way u put your words together, and how ur messages look.",photo:""},
     {t:"Ur kindness",x:"i genuinely think ure a kind person. i still remember when u told me that u were afraid of giving me things that might hurt me. somehow, that little statement stayed with me cause it showed me that ure actually considerate about how ur presence and actions might affect someone else. aku juga suka melihat bagaimana kamu memperlakukan orang-orang yang pernah dekat sama kamu. i guess it makes me appreciate that side of u even more.",photo:""},
-    {t:"Nggak neko-neko",x:"i really like how bold and straightforward u can be. the way u casually ask things like "kamu kangen aku?" or "terus kamu maunya apa?" is something i find really interesting. its almost the complete opposite of me, whos sometimes too gengsi to ask or say what i actually want. u make being straightforward look so effortless, and i think thats something i find attractive about u.",photo:""},
+    {t:"Nggak neko-neko",x:"i really like how bold and straightforward u can be. the way u casually ask things like \"kamu kangen aku?\" or \"terus kamu maunya apa?\" is something i find really interesting. its almost the complete opposite of me, whos sometimes too gengsi to ask or say what i actually want. u make being straightforward look so effortless, and i think thats something i find attractive about u.",photo:""},
     {t:"U remind me of Itachi, Patrick Jane, and Batman",x:"this is probably the most random one, but u remind me of Itachi, Patrick Jane, n lastly, Batman. I absolutely love Batman, so thats alr a compliment. i know they all have this somewhat dark image, but im not saying ure a dark person. maybe its more about the impression u give. i feel like theres something more beneath that surface, something deeper that im genuinely curious about. ada banyak hal tentang kamu yang rasanya masih belum aku tahu, and id love to discover those sides of u someday.",photo:""}
   ],
   letter:"I hope you felt even a little of how much you mean to me.\nThank you for being you.\nI love you today, and more tomorrow.",
@@ -150,7 +150,7 @@ function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-last)/10
   // astronauts
   const fr=walking?Math.floor(t*5)%2:0,hop=walking?Math.abs(Math.sin(t*5))*P*.6:Math.sin(t*2)*P*.3,ax=W/2,y=gy-14*P-hop;
   astro(ax-12*P-P*2,y,C.me,fr);astro(ax+P*2,y,C.her,fr);
-  if(st==="dialog"||st==="end"){ctx.fillStyle="#ff6fa5";const hx=ax-P*1,hy=y-P*4+Math.sin(t*3)*P*.5;[[0,1],[1,0],[2,0],[3,1],[4,0],[5,0],[6,1]].forEach(([i,j])=>0);spr([".YY.YY.","YYYYYYY","YYYYYYY",".YYYYY.","..YYY..","...Y..."],hx-2*P,hy-5*P,{Y:"#ff6fa5"},P*.8)}
+  if(st==="dialog"||st==="end"){ctx.fillStyle="#ff6fa5";const hx=ax-P*1,hy=y-P*4+Math.sin(t*3)*P*.5;spr([".YY.YY.","YYYYYYY","YYYYYYY",".YYYYY.","..YYY..","...Y..."],hx-2*P,hy-5*P,{Y:"#ff6fa5"},P*.8)}
   // star
   if(st==="play"){starT+=dt;const p=starPos();drawStar(p.x,p.y,P*.9*(lvl===N-1?.8:1),lvl%7===6?.5+.5*Math.abs(Math.sin(t*6)):1)}
   if(st==="fly"){fly.tt+=dt/.8;const e=Math.min(1,fly.tt),k=e*e*(3-2*e),d=pts[lit];drawStar(fly.sx+(d.x-fly.sx)*k,fly.sy+(d.y-fly.sy)*k-Math.sin(k*Math.PI)*H*.06,P*(.9-.35*k),1);
@@ -172,7 +172,7 @@ cv.addEventListener("pointerdown",e=>{if(st!=="play")return;const p=starPos();if
 addEventListener("keydown",e=>{if(e.code==="Space"||e.code==="Enter"){if(st==="play"){e.preventDefault();catchStar()}}});
 function spawn(){starT=0;st="play";$("hint").style.display="block"}
 function typeText(el,s){clearInterval(tm);let n=0;el.textContent="";tm=setInterval(()=>{el.textContent=s.slice(0,++n);if(n%3===0)beep(700,.03,0,"square");if(n>=s.length)clearInterval(tm)},28)}
-function openDlg(){st="dialog";const r=R[lvl];$("dh").textContent="★ REASON #"+(lvl+1)+": "+r.t.toUpperCase();$("dimg").innerHTML="";
+function openDlg(){st="dialog";const r=R[lvl];$("dh").textContent="★ #"+(lvl+1)+": "+r.t.toUpperCase();$("dimg").innerHTML="";
   if(r.photo){const im=new Image();im.src=r.photo;im.alt=r.t;$("dimg").append(im)}
   $("next").textContent=lvl===N-1?"FINISH ▶":"NEXT ▶";$("dlg").style.display="block";typeText($("dt"),r.x)}
 $("dt").onclick=()=>{clearInterval(tm);$("dt").textContent=R[lvl].x};
